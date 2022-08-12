@@ -1,1 +1,1 @@
-Home
+[Home](https://github.com/Te5seract/Archetype/wiki)
