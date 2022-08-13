@@ -55,7 +55,7 @@ $page () {
 }
 ```
 
-The above method will be explained in on [link].
+The method prefixed with a "$" is explained [here](https://github.com/Te5seract/Archetype/wiki/Pages#autoinvoke-).
 
 ## use_ ()
 
