@@ -8,7 +8,7 @@ Let's say the page class structure looks like this in the dev tools (console.log
 
 ```
 Home {}
-    [[Prototype]]
+    [[Prototype]]: Object
     route : {route : "/", path : "/", params : {...}}
 ```
 
