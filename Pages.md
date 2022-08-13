@@ -137,7 +137,7 @@ $toggleButton ({ toggleButtonColour }) {
 }
 ```
 
-Once the decorator is used in the $toggleButton method the decorator loses all of the "_" characters. An object destructuring is how it can be accessed. In some cases the decorator can be called as a function would as well. 
+Once the decorator is used in the $toggleButton method the decorator loses all of the "_" characters. An object destructuring is how it can be accessed. If the decorator has no return value it can be called as a function. 
 
 ## Static Methods
 
