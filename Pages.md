@@ -19,6 +19,8 @@ export default class Home {
 }
 ```
 
+## Reserved Methods
+
 ## route_ ()
 
 The route method returns the route that this class is to be instantiated on. 
