@@ -138,3 +138,13 @@ $toggleButton ({ toggleButtonColour }) {
 ```
 
 Once the decorator is used in the $toggleButton method the decorator loses all of the "_" characters. An object destructuring is how it can be accessed. In some cases the decorator can be called as a function would as well. 
+
+## Static Methods
+
+Static methods are just standard methods; they're not immediately invoked. 
+
+```javascript
+static () {
+    // code won't execute unless this method is called
+}
+```
