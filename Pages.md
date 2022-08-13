@@ -21,4 +21,73 @@ export default class Home {
 
 ## route_ ()
 
-The route method returns the route that the 
+The route method returns the route that this class is to be instantiated on. 
+
+### In Context
+
+```javascript
+route_ () {
+    return "/";
+}
+```
+
+The route can take placeholders for dynamic slugs:
+
+
+```javascript
+route_ () {
+    return "/profile/{user}";
+}
+```
+
+The dynamic slugs can be retrieved too:
+
+
+```javascript
+route_ () {
+    return "/profile/{user}";
+}
+
+$page () {
+    const { user } = this.get("route", "params");
+}
+```
+
+The above method will be explained in on [link].
+
+## use_ ()
+
+The use method is the gateway to all of the libraries and components you wish to use for this page. The use method will also retrieve globally applied libraries and components too.
+
+The use method can do a couple of things. It can merge a library or component into the page instance or just enable you to instantiate them yourself.
+
+### Instantiate
+
+```javascript
+// these class instances are lowercase, they're based on the key you provide in the key value pair when initializing Archetype.load();
+
+use_ ({ lib, componentA, helper }) {
+   this.lib = new lib();
+}
+```
+
+### Merge
+
+Merging can take a couple of forms, you can merge specific methods or an entire class into the page. If there are same named methods then the last merged class' method will overwrite the last methods that were merged.
+
+```javascript
+use_ ({ lib, componentA, helper }) {
+    return [ lib, componentA ];
+}
+```
+
+### Method Merge
+
+```javascript
+use_ ({ lib, componentA, helper }) {
+    return [
+        {scope : lib, methods : [ "methodOne", "methodTwo" ]},
+        {scope : componentA, methods : [ "methodA", "methodB", "methodC" ]}
+    ];
+}
+```
