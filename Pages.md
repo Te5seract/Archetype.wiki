@@ -85,6 +85,8 @@ use_ ({ lib, componentA, helper }) {
 
 ### Method Merge
 
+This merges a select few methods into the page class.
+
 ```javascript
 use_ ({ lib, componentA, helper }) {
     return [
@@ -93,3 +95,46 @@ use_ ({ lib, componentA, helper }) {
     ];
 }
 ```
+
+## Method Types
+
+## $autoInvoke ()
+
+Any method prefixed with just a "$" will be automatically invoked when the page class is instantiated. 
+
+```javascript
+$page () {
+    // will be invoked immediately
+}
+```
+
+## __autoInvoke_decorator ()
+
+Any method prefixed with a "__" will be a decorator. The method name takes two parts:
+
+```javascript __{autoInvokeName}_{decoratorName} () {} ```
+
+### Decorator and AutoInvoke Relationship
+
+Here is a basic example of how the relationship works:
+
+```javascript
+__toggleButton_colour () {
+    return "red";
+}
+
+$toggleButton ({ toggleButtonColour }) {
+    const button = document.querySelector("button");
+
+    button.addEventListener("pointerdown", function () {
+        if (!this.style) {
+            this.style.cssText = `background-color: ${toggleButtonColour};`;
+            return;
+        }
+
+        this.removeAttribute("style");
+    });
+}
+```
+
+Once the decorator is used in the $toggleButton method the decorator loses all of the "_" characters. An object destructuring is how it can be accessed. In some cases the decorator can be called as a function would as well. 
