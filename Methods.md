@@ -17,3 +17,24 @@ You want to get the route params:
 ```javascript
 this.get("route", "path"); // returns "/"
 ```
+
+## instantiate([])
+
+The instantiate method instantiates classes to be instantiated on all pages and will be bound to those instantiated pages.
+
+```javascript
+this.instantiate([GlobalScript]);
+```
+
+The only param it takes is an array of classes that it will instantiate and bind.
+
+This method must come before the load or use method, eg:
+
+```javascript
+new Archetype(function () {
+    this.instantiate([GlobalScript]);
+
+    this.use([])
+        .load([]);
+});
+```
