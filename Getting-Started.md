@@ -4,80 +4,16 @@ Typically I like to use JS modules that I import other modules into. It can get 
 
 # Entry Point File
 
-This is Archetype in its most basic form.
-
-The load() method takes an array as an argument and objects as the elements.
+Let's start with a `main.js` for example.
 
 ```javascript
-// main.js
+import "@te5seract/archetype";
 
-// pages
-import Home from "./pages/Home.js";
-import About from "./pages/About.js";
+export default class Main extends Archetype {
+    constant () {}
+    
+    globals () {}
 
-new Archetype(function () {
-    this.load([
-        { scope : Home },
-        { scope : About }
-    ]);
-});
-```
-
-## Requiring in Page Specific Libraries
-
-```javascript
-// main.js
-
-// pages
-import Home from "./pages/Home.js";
-import About from "./pages/About.js";
-
-// components
-import HomeBanner from "./components/HomeBanner.js";
-
-new Archetype(function () {
-    this.load([
-        {
-            scope : Home,
-            use : [
-                { homebanner : HomeBanner }
-            ]
-        },
-        { scope : About }
-    ]);
-});
-```
-
-In the above example only the Home page will be able to use the _HomeBanner_ component
-
-## Requiring in JS For All Pages
-
-The use() method takes an array as an argument with objects as the elements.
-
-```javascript
-// main.js
-
-// helpers
-import Helper from "./classes/Helper.js";
-
-// pages
-import Home from "./pages/Home.js";
-import About from "./pages/About.js";
-
-// components
-import HomeBanner from "./components/HomeBanner.js";
-
-new Archetype(function () {
-    this.use([
-        { helper : Helper }
-    ]).load([
-        {
-            scope : Home,
-            use : [
-                { homebanner : HomeBanner }
-            ]
-        },
-        { scope : About }
-    ]);
-});
+    pages () {}
+}
 ```
