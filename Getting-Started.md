@@ -17,3 +17,6 @@ export default class Main extends Archetype {
     pages () {}
 }
 ```
+
+This file is the entry point for all JavaScript imports.
+Each import is passed into one of the above methods, wrapped up in a watcher so that everything can be evaluated simultaneously.
