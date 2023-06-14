@@ -1,40 +1,74 @@
-# Scoped Methods
+Let's take a quick look at the entry point class' methods first.
 
-## get(...dir)
+## watch(instance, ...instances)
 
-This method comes out of the box for all page classes. If you provide a list of arguments to an internal property for this class it will get the value, eg:
+This function typically takes one parameter, this function will watch the class instance is passed into this it, and gather information on it to pass to the various services and providers within the abstraction of Archetype.
 
-Let's say the page class structure looks like this in the dev tools (console.log(this);):
+This function only varies when using the pages() Archetype method. Examples of this particular function will be showcased below.
 
-```
-Home {}
-    [[Prototype]]: Object
-    route : {route : "/", path : "/", params : {...}}
-```
+**Parameters**
 
-You want to get the route params:
+instance: {object} (required) an non-instantiated class instance.
 
-```javascript
-this.get("route", "path"); // returns "/"
-```
+...instances: {object} (optional) an array of non-instantiated (only used for the page method at this time)
 
-## instantiate([])
+## pages
 
-The instantiate method instantiates classes to be instantiated on all pages and will be bound to those instantiated pages.
+This method is the crux of what Archetype is all about, pages are an important part of JavaScript, the point of this framework is to scope certain JS to a page scope. 
+
+**Context:**
 
 ```javascript
-this.instantiate([GlobalScript]);
+import Archetype from "@te5seract/archetype";
+
+// pages
+import Home from "./Home.js";
+
+// components
+import Home from "./Services.js";
+import Home from "./Banner.js";
+
+class Main extends Archetype {
+    pages (watch) {
+        watch(Home, Services, Banner);
+    }
+}
 ```
 
-The only param it takes is an array of classes that it will instantiate and bind.
+Above, the watch method has three arguments. The last two arguments are components, they will end up being attached to the first class in the list of parameters.
 
-This method must come before the load or use method, eg:
+## constants(watch)
+
+This method will provide the watch method from within the method itself.
+
+**Context:**
 
 ```javascript
-new Archetype(function () {
-    this.instantiate([GlobalScript]);
+import Archetype from "@te5seract/archetype";
 
-    this.use([])
-        .load([]);
-});
+// constants
+import Observer from "./Observer.js";
+
+class Main extends Archetype {
+    constants (watch) {
+        watch(Observer);
+    }
+}
+```
+
+## globals(watch)
+
+This method will set global classes to the Archetype object. These classes will always be accessible.
+
+```javascript
+import Archetype from "@te5seract/archetype";
+
+// globals
+import Helper from "./Helper.js";
+
+class Main extends Archetype {
+    globals (watch) {
+        watch(Helper);
+    }
+}
 ```
