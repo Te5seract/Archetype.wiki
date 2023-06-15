@@ -12,6 +12,8 @@ instance: {object} (required) an non-instantiated class instance.
 
 ...instances: {object} (optional) an array of non-instantiated (only used for the page method at this time)
 
+---
+
 ## pages
 
 This method is the crux of what Archetype is all about, pages are an important part of JavaScript, the point of this framework is to scope certain JS to a page scope. 
@@ -37,6 +39,8 @@ class Main extends Archetype {
 
 Above, the watch method has three arguments. The last two arguments are components, they will end up being attached to the first class in the list of parameters.
 
+---
+
 ## constants(watch)
 
 This method will provide the watch method from within the method itself.
@@ -56,6 +60,8 @@ class Main extends Archetype {
 }
 ```
 
+---
+
 ## globals(watch)
 
 This method will set global classes to the Archetype object. These classes will always be accessible.
@@ -72,3 +78,9 @@ class Main extends Archetype {
     }
 }
 ```
+
+---
+
+## $method()
+
+Any method prefixed with a single `$` will act like an IIFE. There can be as many of these methods as needed
