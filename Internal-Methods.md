@@ -22,7 +22,11 @@ export default class Profile {
 
 In the above example, the user's name will be returned.
 
+---
 
+## source_()
+
+This method will return what is currently available in the context, it will showcase a bunch of constants, globals and components that are accessible within the given context. This is so that you know exactly what it is you might want to use/require/merge into your current scope.
 
 
 
