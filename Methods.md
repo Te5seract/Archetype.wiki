@@ -80,7 +80,7 @@ class Main extends Archetype {
 ```
 
 ---
-## env()
+## env(set)
 
 The env method allows you to set environment variables via a JSON file that will be accessible pre-evaluation time, this is only used in the page classes for the time being. Let's have a look at how this is used.
 
