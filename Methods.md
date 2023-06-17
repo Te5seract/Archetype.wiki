@@ -13,7 +13,17 @@ instance: {object} (required) an non-instantiated class instance.
 ...instances: {object} (optional) an array of non-instantiated (only used for the page method at this time)
 
 ---
+## set(name, json)
 
+The set method is only used for the env() method in the entry point file.
+
+**Parameters**
+
+name: {string} (required) the name of this particular environment variable.
+
+json: {object} (optional) the JSON object to set as an environment variable value.
+
+---
 ## pages
 
 This method is the crux of what Archetype is all about, pages are an important part of JavaScript, the point of this framework is to scope certain JS to a page scope. 
