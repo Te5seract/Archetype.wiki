@@ -80,6 +80,45 @@ class Main extends Archetype {
 ```
 
 ---
+## env()
+
+The env method allows you to set environment variables via a JSON file that will be accessible pre-evaluation time, this is only used in the page classes for the time being. Let's have a look at how this is used.
+
+**Context:**
+
+First, let's take a look at our environment json:
+```json
+{
+    "edit_route" : "/_edit"
+}
+```
+
+Next let's set up the environment identifier:
+```javascript
+// Main.js
+import env from "./env/config.json" assert { type : "json" };
+
+class Main extends Archetype {
+    env (set) {
+        set("config", env);
+    }
+}
+```
+
+Then, from within a page class, we can get this and in this instance, if we want to have dynamic routing, we can access it from the config_ of a page class:
+
+```javascript
+export default class Editor {
+    config_ () {
+        const { edit_route } = this.env("config");
+
+        return {
+            route : [ `${ edit_route }/{userid}/{pageid}` ]
+        };
+    }
+}
+```
+---
 
 ## $method()
 
