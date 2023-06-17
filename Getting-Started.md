@@ -15,6 +15,8 @@ export default class Main extends Archetype {
     globals () {}
 
     pages () {}
+
+    env () {}
 }
 ```
 
