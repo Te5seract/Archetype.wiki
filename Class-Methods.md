@@ -16,6 +16,23 @@ export default class Home {
     }
 }
 ```
+### env(name)
+
+The config method can access set environment variables, this only works for page classes at the moment. Environment variables can be accessed before the page class has even been instantiated, allowing for much more dynamic capabilities for routing.
+
+**Context:**
+
+```javascript
+config_ () {
+   const { dynamic_slug } = this.env("config");
+
+   return {
+       name : "page",
+       route : [ `${ dynamic_slug }/page` ]
+   };
+}
+```
+---
 
 The config method returns an object from within it, some of the properties that this method returns are the following:
 
